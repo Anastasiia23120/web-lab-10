@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна робота №10 — Асинхронність у JavaScript</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="header">
+        <div>
+          <span class="badge"
+            >Лабораторна робота №10 · Async / Await &amp; Fetch</span
+          >
+          <h1>Каталог товарів із DummyJSON</h1>
+          <p class="author-line">
+            Виконала: студентка групи ІТ-41/1 Медведь Анастасія Богданівна
+          </p>
+        </div>
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Завантаження...</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar" aria-label="Навігація по категоріях">
+          <div class="panel sidebar-top">
+            <div class="panel-head">
+              <h2>Categories</h2>
+              <span class="count-tag" id="categoriesCount">0</span>
+            </div>
+            <ul id="categoriesList" class="categories-list">
+              <li class="muted-item">Завантаження категорій...</li>
+            </ul>
+          </div>
+
+          <button type="button" id="seeAllBtn" class="see-all-btn">
+            See all products
+          </button>
+        </aside>
+
+        <section class="content-area" aria-label="Список товарів">
+          <div class="panel content-panel">
+            <div class="content-toolbar">
+              <div>
+                <h2 id="currentViewTitle">All products</h2>
+                <p class="toolbar-sub" id="currentViewMeta">
+                  Джерело даних: dummyjson.com/products
+                </p>
+              </div>
+              <span class="results-badge" id="productsCountBadge"
+                >0 товарів</span
+              >
+            </div>
+
+            <div id="feedbackBox" class="feedback-box" aria-live="polite"></div>
+            <div id="productsGrid" class="products-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        Виконала: студентка групи ІТ-41/1 Медведь Анастасія Богданівна
+      </footer>
+    </div>
+
+    <div id="productModal" class="modal-backdrop" hidden>
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button
+          type="button"
+          id="closeModalBtn"
+          class="modal-close"
+          aria-label="Закрити вікно"
+        >
+          ✕
+        </button>
+        <div id="modalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="index.js"></script>
+  </body>
+</html>
